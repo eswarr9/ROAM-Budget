@@ -1,0 +1,25 @@
+export function ChartTooltip({ title, rows }: { title: string; rows: { label: string; value: string; strong?: boolean }[] }) {
+  return (
+    <div className="max-w-72 rounded-lg border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
+      <p className="mb-1 font-semibold">{title}</p>
+      <dl className="space-y-0.5">
+        {rows.map((row, i) => (
+          <div key={i} className="flex justify-between gap-4">
+            <dt className={row.strong ? "" : "min-w-0 truncate text-muted-foreground"}>{row.label}</dt>
+            <dd className={`whitespace-nowrap tabular-nums ${row.strong ? "font-semibold" : ""}`}>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+export const axisTick = { fill: "var(--muted-foreground)", fontSize: 12 };
+
+/** Axis label in whole units of the home currency: 5,000 or 12K. */
+export function axisAmount(minor: number, exponent: number): string {
+  const value = minor / 10 ** exponent;
+  return value >= 10_000
+    ? new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 }).format(value)
+    : new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(value);
+}
