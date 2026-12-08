@@ -123,8 +123,8 @@ export function ImportReview({ batch, onDone }: { batch: ImportBatch; onDone: ()
               key={candidate.key}
               className="grid gap-x-4 gap-y-3 p-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_auto_10rem_11rem] md:items-center"
             >
-              <div className={`min-w-0 ${resolution === "skip" ? "opacity-70" : ""}`}>
-                <p className="font-medium wrap-anywhere">{candidate.merchant}</p>
+              <div className="min-w-0">
+                <p className={`font-medium wrap-anywhere ${resolution === "skip" ? "text-muted-foreground" : ""}`}>{candidate.merchant}</p>
                 <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                   {formatDate(candidate.date)}
                   {candidate.kind === "refund" && <Badge variant="secondary">Refund</Badge>}

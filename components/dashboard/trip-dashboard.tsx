@@ -129,7 +129,7 @@ export function TripDashboard() {
           </Panel>
 
           {pending.length > 0 && (
-            <Panel title="Waiting to settle" aside="Not counted as spent yet">
+            <Panel title="Waiting to settle" className="xl:self-start" aside="Not counted as spent yet">
               <ul className="divide-y">
                 {pending.map((tx) => (
                   <li key={tx.id} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">

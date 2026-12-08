@@ -60,7 +60,7 @@ export function RouteLedger() {
                     style={{ height: `${height}px` }}
                   >
                     <span className={`absolute -top-[7px] left-0 size-3 rounded-full ring-4 ring-deep ${stop.departed ? "bg-[#f5b65b]" : "bg-[#7fd3c8]"}`} />
-                    <span className="absolute -top-8 left-0 text-sm whitespace-nowrap">{money(stop.total)}</span>
+                    <span className="absolute -top-8 left-2 text-sm whitespace-nowrap">{money(stop.total)}</span>
                   </div>
                   {i > 0 && stop.departed && !list[i - 1].departed && (
                     <span className="absolute inset-y-0 left-0 border-l border-dashed border-deep-muted">

@@ -7,7 +7,7 @@ import { CURRENCIES } from "@/lib/finance/currency";
 import { addDays, daysBetween, formatDate } from "@/lib/finance/dates";
 import { formatMoney } from "@/lib/finance/money";
 import type { Transaction, Trip } from "@/types";
-import { axisAmount, axisTick, ChartTooltip } from "./chart-tooltip";
+import { axisAmount, axisTick, axisTicks, ChartTooltip } from "./chart-tooltip";
 
 /** Running total from the first payment to the last, with departure and the budget marked. */
 export function JourneyChart({ trip, transactions }: { trip: Trip; transactions: Transaction[] }) {
@@ -25,6 +25,7 @@ export function JourneyChart({ trip, transactions }: { trip: Trip; transactions:
   }, [points, range, trip.startDate]);
 
   const peak = Math.max(trip.budgetMinor, ...points.map((p) => p.total));
+  const ticks = axisTicks(peak, exponent);
   const last = points[points.length - 1];
 
   return (
@@ -61,7 +62,8 @@ export function JourneyChart({ trip, transactions }: { trip: Trip; transactions:
               minTickGap={32}
             />
             <YAxis
-              domain={[0, peak]}
+              domain={[0, ticks[ticks.length - 1]]}
+              ticks={ticks}
               tickFormatter={(v: number) => axisAmount(v, exponent)}
               tick={axisTick}
               tickLine={false}

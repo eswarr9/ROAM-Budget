@@ -1,3 +1,16 @@
+# ROAM Budget: guide for coding agents
+
+Read `docs/architecture.md` first.
+
+- Money is integer minor units, rates are decimal strings. Use `lib/finance/money.ts`; never do arithmetic on decimal amounts.
+- Change data only through a `Mutation` and `applyMutation`. Put rules there so browser and server share them, and mirror ownership or integrity rules in a new SQL migration.
+- Never edit an applied migration. If the stored shape changes, also raise `STORAGE_VERSION` and add a step in `lib/repositories/local.ts`.
+- Demo mode must keep working with no environment variables.
+- Dashboard figures come from transactions. Never hardcode totals.
+- Label sample data as sample. Never show an integration as connected unless it is.
+- Server-only code imports `server-only`. Secrets never get a `NEXT_PUBLIC_` prefix.
+- Before committing, run `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build` and `npm run test:e2e`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

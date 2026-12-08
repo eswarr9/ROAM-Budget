@@ -7,7 +7,7 @@ import { CURRENCIES } from "@/lib/finance/currency";
 import { addDays, formatDate } from "@/lib/finance/dates";
 import { formatMoney } from "@/lib/finance/money";
 import type { Transaction, Trip } from "@/types";
-import { axisAmount, axisTick, ChartTooltip } from "./chart-tooltip";
+import { axisAmount, axisTick, axisTicks, ChartTooltip } from "./chart-tooltip";
 
 const MAX_DAYS = 92;
 
@@ -35,6 +35,9 @@ export function DailyChart({
     });
   }, [trip, transactions, days]);
 
+  const exponent = CURRENCIES[currency].exponent;
+  const ticks = axisTicks(Math.max(0, ...data.map((d) => d.total)), exponent);
+
   return (
     <div className="h-56" role="img" aria-label={`Spending per trip day, averaging ${formatMoney(average, currency)}.`}>
       <ResponsiveContainer width="100%" height="100%">
@@ -49,7 +52,9 @@ export function DailyChart({
             minTickGap={16}
           />
           <YAxis
-            tickFormatter={(v: number) => axisAmount(v, CURRENCIES[currency].exponent)}
+            domain={[Math.min(0, ...data.map((d) => d.total)), ticks[ticks.length - 1]]}
+            ticks={ticks}
+            tickFormatter={(v: number) => axisAmount(v, exponent)}
             tick={axisTick}
             tickLine={false}
             axisLine={false}
@@ -64,7 +69,11 @@ export function DailyChart({
               return <ChartTooltip title={formatDate(day.date)} rows={[{ label: "Spent", value: formatMoney(day.total, currency), strong: true }]} />;
             }}
           />
-          {average > 0 && <ReferenceLine y={average} stroke="var(--mark-alt)" />}
+          {average > 0 && <ReferenceLine
+              y={average}
+              stroke="var(--mark-alt)"
+              label={{ value: "Average", position: "insideTopRight", fill: "var(--foreground)", fontSize: 12, dy: -18 }}
+            />}
           <Bar dataKey="total" fill="var(--mark)" maxBarSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>

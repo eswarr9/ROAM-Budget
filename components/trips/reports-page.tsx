@@ -69,7 +69,9 @@ export function ReportsPage() {
               {trip.destination}, {formatRange(trip.startDate, trip.endDate)}
             </p>
           </div>
-          <Logo className="hidden print:inline-flex" />
+          <div className="hidden print:block">
+            <Logo />
+          </div>
         </header>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 sm:grid-cols-3 print:grid-cols-3">

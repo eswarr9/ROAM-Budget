@@ -28,7 +28,7 @@ export function TopBar({ mode, email, authAvailable }: { mode: StorageMode; emai
         </p>
       )}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6">
-        <Link href="/" aria-label="ROAM Budget home" className="rounded-md">
+        <Link href="/" aria-label="ROAM Budget home" className="flex rounded-md">
           <Logo className="max-[400px]:text-base" />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">

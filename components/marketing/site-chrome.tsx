@@ -6,8 +6,8 @@ import { supabaseConfig } from "@/lib/auth/config";
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
-      <Link href="/" aria-label="ROAM Budget home" className="rounded-md">
+    <header className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+      <Link href="/" aria-label="ROAM Budget home" className="flex rounded-md">
         <Logo />
       </Link>
       <nav aria-label="Main" className="flex items-center gap-1">

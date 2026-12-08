@@ -16,6 +16,15 @@ export function ChartTooltip({ title, rows }: { title: string; rows: { label: st
 
 export const axisTick = { fill: "var(--muted-foreground)", fontSize: 12 };
 
+/** Evenly spaced round ticks from zero to just past `max`, in minor units. */
+export function axisTicks(max: number, exponent: number): number[] {
+  const unit = 10 ** exponent;
+  const rough = Math.max(max / unit, 1) / 5;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * power).find((s) => s >= rough)!;
+  return Array.from({ length: Math.ceil(max / unit / step - 1e-9) + 1 }, (_, i) => Math.round(i * step * unit));
+}
+
 /** Axis label in whole units of the home currency: 5,000 or 12K. */
 export function axisAmount(minor: number, exponent: number): string {
   const value = minor / 10 ** exponent;

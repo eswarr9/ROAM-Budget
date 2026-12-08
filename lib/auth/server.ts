@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { supabaseConfig } from "./config";
@@ -27,6 +28,8 @@ export async function userClient() {
 export const currentUser = cache(async () => {
   const client = await userClient();
   if (!client) return null;
-  const { data } = await client.auth.getUser();
+  const { data, error } = await client.auth.getUser();
+  // During an outage, fail visibly. Returning null would show a signed-in user the demo trips.
+  if (isAuthRetryableFetchError(error)) throw error;
   return data.user ? { id: data.user.id, email: data.user.email ?? null } : null;
 });
