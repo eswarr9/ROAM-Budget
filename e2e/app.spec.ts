@@ -226,3 +226,16 @@ test("the ROAM Card preview can be added, keeps its rewards after a reload, and 
   await page.getByRole("button", { name: "Remove card" }).click();
   await expect(page.getByRole("button", { name: "Add card" })).toBeVisible();
 });
+
+test("bookings show a countdown, the trip in numbers, and a tip that shuffles", async ({ page }) => {
+  await page.goto(`${TRIP}/bookings`);
+  const upNext = page.getByRole("region", { name: "Up next" });
+  // The demo trip is in July 2026, so after that the card says how long ago it ended.
+  await expect(page.getByTestId("countdown")).toHaveText(/^(Ended (today|\d+ days? ago)|In \d+ days|Tomorrow|Today)$/);
+  await expect(upNext).toContainText("9 nights booked · 1 flight · 1 activity");
+
+  const tip = page.getByTestId("travel-tip");
+  const first = await tip.textContent();
+  await page.getByRole("button", { name: "Another tip" }).click();
+  await expect(tip).not.toHaveText(first!);
+});

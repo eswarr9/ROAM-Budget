@@ -15,6 +15,7 @@ import { bookingPayment } from "@/lib/finance/calculations";
 import { formatDate, formatRange } from "@/lib/finance/dates";
 import { formatMoney } from "@/lib/finance/money";
 import type { Booking, BookingType, Category } from "@/types";
+import { BookingHighlights } from "./booking-highlights";
 import { BOOKING_TYPES, BookingDialog } from "./booking-dialog";
 
 const ICONS: Record<BookingType, typeof Plane> = {
@@ -26,7 +27,7 @@ const CATEGORY: Record<BookingType, Category> = {
 
 export function BookingsPage() {
   const { mutate } = useLedger();
-  const { bookings, transactions } = useTrip();
+  const { trip, bookings, transactions } = useTrip();
   const { openExpense } = useExpenseDialog();
   const [editing, setEditing] = useState<Booking | "new" | null>(null);
   const [deleting, setDeleting] = useState<Booking | null>(null);
@@ -38,6 +39,8 @@ export function BookingsPage() {
           <Plus aria-hidden="true" /> Add booking
         </Button>
       </PageHeader>
+
+      {bookings.length > 0 && <BookingHighlights trip={trip} bookings={bookings} />}
 
       {bookings.length === 0 ? (
         <EmptyState title="No bookings yet" description="Add a flight or a stay to keep its reference, dates and payments together." />
