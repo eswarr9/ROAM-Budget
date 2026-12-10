@@ -1,6 +1,6 @@
 "use client";
 
-import { LogIn, LogOut, Map, Settings } from "lucide-react";
+import { CreditCard, LogIn, LogOut, Map, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
@@ -33,6 +33,7 @@ export function TopBar({ mode, email, authAvailable }: { mode: StorageMode; emai
         </Link>
         <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
           {link("/app", "Trips", Map)}
+          {link("/app/card", "Card", CreditCard)}
           {link("/app/settings", "Settings", Settings)}
           <ThemeToggle />
           {mode === "cloud" ? (

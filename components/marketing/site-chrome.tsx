@@ -15,6 +15,9 @@ export function SiteHeader() {
           <Link href="/#features">Features</Link>
         </Button>
         <Button asChild variant="ghost" className="max-md:hidden">
+          <Link href="/card">Card</Link>
+        </Button>
+        <Button asChild variant="ghost" className="max-md:hidden">
           <Link href="/pricing">Pricing</Link>
         </Button>
         <ThemeToggle />
@@ -42,6 +45,7 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
           {[
             ["/#features", "Features"],
+            ["/card", "ROAM Card"],
             ["/pricing", "Pricing"],
             ["/privacy", "Privacy"],
             ["/app", "Demo"],

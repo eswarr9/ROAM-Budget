@@ -201,3 +201,28 @@ test("account pages and APIs are honest when nothing is configured", async ({ pa
   expect((await request.get("/api/integrations/gmail/messages")).status()).toBe(404);
   expect(await (await request.get("/api/integrations")).json()).toEqual({ gmail: "unconfigured", bank: "unconfigured" });
 });
+
+test("the ROAM Card preview can be added, keeps its rewards after a reload, and can be removed", async ({ page }) => {
+  await page.goto("/card");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The ROAM Card");
+  await expect(page.getByText("Applications are not open yet.")).toBeVisible();
+  await page.getByRole("link", { name: "Try it in the demo" }).click();
+
+  await page.getByRole("button", { name: "Add card" }).click();
+  await expect(page.getByTestId("card-tier")).toHaveText("ROAM Plus");
+  await expect(page.getByTestId("card-points")).toHaveText("10,000");
+  await expect(page.getByTestId("card-cashback")).toHaveText("AED 271.45");
+  await expect(page.getByTestId("card-spend")).toHaveText("AED 6,525.40");
+  await expect(page.getByText("AED 8,474.60 more card spend to reach ROAM Pro.")).toBeVisible();
+
+  // A new card payment raises the card spend.
+  await page.goto(TRIP);
+  await addExpense(page, { merchant: "Seafood dinner", amount: "200" });
+  await page.goto("/app/card");
+  await expect(page.getByTestId("card-spend")).toHaveText("AED 6,725.40");
+
+  await page.reload();
+  await expect(page.getByTestId("card-points")).toHaveText("10,000");
+  await page.getByRole("button", { name: "Remove card" }).click();
+  await expect(page.getByRole("button", { name: "Add card" })).toBeVisible();
+});

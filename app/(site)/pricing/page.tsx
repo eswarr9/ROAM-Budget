@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TierList } from "@/components/card/tier-list";
 import { Button } from "@/components/ui/button";
 import { supabaseConfig } from "@/lib/auth/config";
 
@@ -59,6 +60,23 @@ export default function PricingPage() {
           </section>
         </div>
       </div>
+
+      <section aria-labelledby="card-levels" className="mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="card-levels" className="text-3xl font-semibold tracking-tight">ROAM Card levels</h2>
+            <p className="mt-2 max-w-prose text-muted-foreground">
+              Coming soon. The card has three levels. You move up by using it, not by paying for a plan.
+            </p>
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/card">About the card</Link>
+          </Button>
+        </div>
+        <div className="mt-8">
+          <TierList />
+        </div>
+      </section>
     </div>
   );
 }

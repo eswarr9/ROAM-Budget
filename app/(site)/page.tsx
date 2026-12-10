@@ -1,11 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { CardArt } from "@/components/card/card-art";
 import { CategoryBars } from "@/components/charts/category-bars";
 import { RouteLedger } from "@/components/marketing/route-ledger";
 import { Button } from "@/components/ui/button";
 import { createDemoSnapshot, THAILAND_ID } from "@/fixtures/demo";
 import { SAMPLE_BANK_TRANSACTIONS } from "@/fixtures/sample-bank";
 import { homeAmount, summarizeTrip } from "@/lib/finance/calculations";
+import { CASHBACK_PERCENT, WELCOME_POINTS } from "@/lib/card/rewards";
 import { formatDate } from "@/lib/finance/dates";
 import { formatMoney } from "@/lib/finance/money";
 import { bankToBatch } from "@/lib/imports/bank";
@@ -108,6 +110,25 @@ export default function HomePage() {
         </Feature>
       </div>
 
+      <section aria-labelledby="card" className="bg-deep text-deep-foreground">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <p className="text-deep-muted">Coming soon</p>
+            <h2 id="card" className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">The ROAM Card</h2>
+            <p className="mt-4 max-w-prose text-lg text-deep-muted">
+              {CASHBACK_PERCENT}% cash back on flights and hotels booked through ROAM, {WELCOME_POINTS.toLocaleString("en-GB")} welcome
+              points, and travel offers that get better the more you use it.
+            </p>
+            <Button asChild size="lg" className="mt-8 bg-deep-foreground text-[#134e4a] hover:bg-white">
+              <Link href="/card">
+                See the card <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+          <CardArt className="mx-auto lg:mr-0" />
+        </div>
+      </section>
+
       <section className="border-t bg-card">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <h2 className="text-3xl font-semibold tracking-tight">What works today, and what needs setting up</h2>
@@ -116,6 +137,7 @@ export default function HomePage() {
               ["Works in the demo", "Trips, expenses, refunds, pending payments, budgets, currencies, bookings, CSV import, duplicate checks, reports and exports."],
               ["Shown with sample data", "Gmail receipts and bank feeds. The demo uses fictional emails and transactions, labelled as samples."],
               ["Needs setting up", "Accounts with cloud storage, Google sign-in, live Gmail and live bank connections. Whoever runs this site adds the keys for each."],
+              ["Preview only", "The ROAM Card. It is not available yet, so the demo shows what it would earn from your card spending."],
               ["Not included", "Live exchange rates. Suggested rates are fixed approximations for you to correct."],
             ].map(([term, text]) => (
               <div key={term} className="grid gap-1 py-5 first:pt-0 last:pb-0 sm:grid-cols-[12rem_1fr] sm:gap-6">

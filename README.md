@@ -4,6 +4,8 @@
 
 A travel budget app built with Next.js. It keeps a whole trip in one ledger: budgets by category, several currencies, cash and card, pending payments, refunds, bookings, statement imports and printable reports.
 
+It also previews the **ROAM Card**, a planned travel credit card: 5% cash back on flights and hotels, 10,000 welcome points, and three levels (ROAM Lite, Plus and Pro) whose offers improve as the card is used. The card does not exist yet. The site says so, and the in-app **Add card** button only adds a sample card to the browser.
+
 It runs in **demo mode** with no accounts, keys or environment variables. Demo data is fictional and stays in the browser.
 
 ## Run it locally

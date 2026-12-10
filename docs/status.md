@@ -15,6 +15,17 @@ Covered by unit tests and by browser tests on desktop and mobile:
 
 The database migration runs in an in-process PostgreSQL during `npm run test`. Those tests check that users cannot read or write each other's rows.
 
+## ROAM Card (preview only)
+
+The website's Card page, the card levels on the pricing page, and the app's Card page (`/app/card`) are a preview of a card that does not exist yet.
+
+- **Add card** stores a flag in the browser (`roam-card-preview`), even when signed in. No card details are asked for and nothing goes to a bank or the database.
+- Cash back is worked out from settled card payments on flights and accommodation in trips kept in AED. The app cannot yet tell whether a booking was made through ROAM, so every such card payment counts.
+- Points are the 10,000 welcome points only. There is no way to earn or spend more yet.
+- Rates, level thresholds (AED 5,000 for Plus, AED 15,000 for Pro) and offers are examples in `lib/card/rewards.ts`. The offers use fictional partner names.
+- The issuing bank is not named. Set `CARD_ISSUER` in `lib/card/rewards.ts` only once the bank has agreed in writing to be named.
+- A real card needs the bank's agreement, its application page, its approved wording for the terms, and a way to record bookings made through ROAM.
+
 ## Written but not run against a live service
 
 No credentials were available, so these need a check before real use:

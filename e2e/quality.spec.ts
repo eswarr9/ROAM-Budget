@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { TRIP } from "./helpers";
 
 const PAGES = [
-  "/", "/pricing", "/privacy", "/login", "/app", "/app/settings",
+  "/", "/card", "/pricing", "/privacy", "/login", "/app", "/app/card", "/app/settings",
   TRIP, `${TRIP}/expenses`, `${TRIP}/budget`, `${TRIP}/bookings`, `${TRIP}/imports`, `${TRIP}/reports`,
 ];
 
